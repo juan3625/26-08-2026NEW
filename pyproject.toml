@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-ra --strict-markers"
+markers = [
+    "positive: caso de prueba positivo (dato válido)",
+    "negative: caso de prueba negativo (dato inválido, se espera excepción)",
+    "frontera: caso de prueba en el límite exacto de una regla de negocio",
+]
