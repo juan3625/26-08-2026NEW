@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.1.1, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/quality-orders
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 43 items
+
+tests/test_order_service.py::test_create_valid_order_returns_order_dict PASSED [  2%]
+tests/test_order_service.py::test_create_normalizes_customer_data PASSED [  4%]
+tests/test_order_service.py::test_create_calculates_subtotal_discount_shipping_and_total PASSED [  6%]
+tests/test_order_service.py::test_create_assigns_pending_status PASSED   [  9%]
+tests/test_order_service.py::test_create_saves_exactly_one_order_in_repository PASSED [ 11%]
+tests/test_order_service.py::test_create_duplicate_order_code_raises PASSED [ 13%]
+tests/test_order_service.py::test_create_duplicate_does_not_save_second_order PASSED [ 16%]
+tests/test_order_service.py::test_create_invalid_data_does_not_store_order PASSED [ 18%]
+tests/test_order_service.py::test_create_allows_two_distinct_orders_in_same_repository PASSED [ 20%]
+tests/test_order_service.py::test_new_repository_starts_empty PASSED     [ 23%]
+tests/test_pricing.py::test_calculate_subtotal_combinations[10000-1-10000] PASSED [ 25%]
+tests/test_pricing.py::test_calculate_subtotal_combinations[15000-3-45000] PASSED [ 27%]
+tests/test_pricing.py::test_calculate_subtotal_combinations[2500-20-50000] PASSED [ 30%]
+tests/test_pricing.py::test_calculate_discount_tiers[below-first-tier] PASSED [ 32%]
+tests/test_pricing.py::test_calculate_discount_tiers[first-tier-boundary] PASSED [ 34%]
+tests/test_pricing.py::test_calculate_discount_tiers[just-below-second-tier] PASSED [ 37%]
+tests/test_pricing.py::test_calculate_discount_tiers[second-tier-boundary] PASSED [ 39%]
+tests/test_pricing.py::test_calculate_discount_tiers[above-second-tier] PASSED [ 41%]
+tests/test_pricing.py::test_calculate_shipping_cost_by_zone[local-8000] PASSED [ 44%]
+tests/test_pricing.py::test_calculate_shipping_cost_by_zone[regional-15000] PASSED [ 46%]
+tests/test_pricing.py::test_calculate_shipping_cost_by_zone[nacional-25000] PASSED [ 48%]
+tests/test_pricing.py::test_calculate_shipping_cost_unknown_zone_raises PASSED [ 51%]
+tests/test_pricing.py::test_calculate_shipping_free_boundary[just-below-threshold] PASSED [ 53%]
+tests/test_pricing.py::test_calculate_shipping_free_boundary[exact-threshold] PASSED [ 55%]
+tests/test_pricing.py::test_calculate_order_total_without_discount_or_free_shipping PASSED [ 58%]
+tests/test_pricing.py::test_calculate_order_total_with_ten_percent_discount PASSED [ 60%]
+tests/test_pricing.py::test_calculate_order_total_with_free_shipping PASSED [ 62%]
+tests/test_validators.py::test_validate_customer_name_strips_surrounding_spaces PASSED [ 65%]
+tests/test_validators.py::test_validate_customer_name_accepts_exact_minimum_length PASSED [ 67%]
+tests/test_validators.py::test_validate_customer_name_below_minimum_raises PASSED [ 69%]
+tests/test_validators.py::test_validate_product_code_normalizes_to_uppercase PASSED [ 72%]
+tests/test_validators.py::test_validate_product_code_too_short_raises PASSED [ 74%]
+tests/test_validators.py::test_validate_unit_price_accepts_positive_value PASSED [ 76%]
+tests/test_validators.py::test_validate_unit_price_zero_raises PASSED    [ 79%]
+tests/test_validators.py::test_validate_unit_price_negative_raises PASSED [ 81%]
+tests/test_validators.py::test_validate_quantity_accepts_boundaries[min-boundary] PASSED [ 83%]
+tests/test_validators.py::test_validate_quantity_accepts_boundaries[max-boundary] PASSED [ 86%]
+tests/test_validators.py::test_validate_quantity_outside_boundaries_raises[below-min] PASSED [ 88%]
+tests/test_validators.py::test_validate_quantity_outside_boundaries_raises[above-max] PASSED [ 90%]
+tests/test_validators.py::test_validate_shipping_zone_normalizes_lowercase[LOCAL-local] PASSED [ 93%]
+tests/test_validators.py::test_validate_shipping_zone_normalizes_lowercase[Regional-regional] PASSED [ 95%]
+tests/test_validators.py::test_validate_shipping_zone_normalizes_lowercase[NACIONAL-nacional] PASSED [ 97%]
+tests/test_validators.py::test_validate_shipping_zone_unknown_raises PASSED [100%]
+
+============================== 43 passed in 0.03s ==============================
