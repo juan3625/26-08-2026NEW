@@ -39,7 +39,7 @@ API real.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate   # En Windows: .venv\Scripts\activate
+source .venv/Scripts/activate 
 pip install -r requirements-dev.txt
 ```
 
