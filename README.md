@@ -56,6 +56,7 @@ python -m pytest -m negative  # solo casos negativos
 python -m pytest -m frontera  # solo casos de frontera
 python -m pytest -k discount -v
 python -m pytest --lf         # solo repite las últimas pruebas que fallaron
+python -m pytest tests/test_validators.py::test_validate_unit_price_accepts_positive_value #ejemplo prueba unitaria
 ```
 
 ## Estructura del proyecto
