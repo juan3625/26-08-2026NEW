@@ -314,3 +314,29 @@ Evitan duplicar código. Sin parametrizar, tendrías que copiar y pegar la misma
 Hacen visibles todos los escenarios de un vistazo — en vez de adivinar qué valores se probaron leyendo el cuerpo de 5 funciones distintas, los ves todos juntos en la lista del decorador.
 Si algo falla, Pytest te dice exactamente cuál escenario (por ejemplo test_calculate_discount_tiers[second-tier-boundary]), no solo "la función falló" — eso ahorra tiempo depurando.
 Son ideales para probar justo los casos de frontera de una regla (varios límites con la misma lógica de comprobación).
+
+Para qué sirve
+
+La parametrización sirve para probar varios escenarios distintos con una sola función de prueba, en vez de escribir una función casi idéntica por cada caso. Le pasas a Pytest una lista de valores de entrada (y opcionalmente el resultado esperado de cada uno), y Pytest ejecuta la misma función una vez por cada valor de la lista, como si fueran pruebas separadas.
+
+Tres razones concretas por las que se usa:
+
+Menos código repetido. Sin parametrizar, para probar que la cantidad 1, 20, 0 y 21 se comportan distinto tendrías que copiar y pegar la misma estructura Arrange-Act-Assert 4 veces.
+Los escenarios quedan visibles de un vistazo, agrupados en la lista del decorador, en vez de escondidos dentro de 4 funciones distintas.
+Si algo falla, Pytest te dice exactamente cuál valor falló — por ejemplo test_validate_quantity_accepts_boundaries[max-boundary] — en vez de solo decir "la prueba falló" y tener que adivinar con qué dato.
+Ejemplo real de cada proyecto
+
+Quality Orders — probar los 5 tramos de descuento con una sola función (tests/test_pricing.py, línea 35):
+
+python
+@pytest.mark.parametrize(
+    "subtotal, expected_discount",
+    [
+        pytest.param(99999, 0, id="below-first-tier"),
+        pytest.param(100000, 10000, id="first-tier-boundary"),
+        pytest.param(500000, 75000, id="second-tier-boundary"),
+        # ...
+    ],
+)
+def test_calculate_discount_tiers(subtotal, expected_discount):
+    assert calculate_discount(subtotal) == pytest.approx(expected_discount)
