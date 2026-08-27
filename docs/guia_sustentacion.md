@@ -284,6 +284,7 @@ corre solo esas pruebas, para iterar rápido mientras arreglo el código."
 Esto demuestra en vivo exactamente lo que documentaste en
 `docs/evidencias/`.
 
+PARAMETRIZACIONES
 
 1) Quality Orders (el que armamos anoche) — 7 funciones parametrizadas
 Archivo	Línea	Función	Qué prueba
@@ -294,13 +295,3 @@ tests/test_pricing.py	16	test_calculate_subtotal_combinations	3 combinaciones pr
 tests/test_pricing.py	35	test_calculate_discount_tiers	Los 5 tramos de descuento
 tests/test_pricing.py	54	test_calculate_shipping_cost_by_zone	Costo por zona (local/regional/nacional)
 tests/test_pricing.py	73	test_calculate_shipping_free_boundary	Frontera de envío gratis (699999 / 700000)
-2) Reservas (20-08-2026, el que me pasaste) — 8 funciones parametrizadas
-Archivo	Línea	Función	Qué prueba
-tests/test_validators.py	19	test_validate_duration	Duraciones válidas 30/60/90
-tests/test_validators.py	27	test_validate_duration_rejects_invalid_durations	Duraciones inválidas 15/45/120
-tests/test_validators.py	36	test_validate_service	Normalización de servicio (asesoria/soporte/desarrollo)
-tests/test_validators.py	46	test_validate_duration_accepts_allowed_values_with_id	Mismo caso que la línea 19, pero con id=
-tests/test_validators.py	78	test_validate_reservation_date_rejects_weekend_dates	Sábado y domingo
-tests/test_validators.py	89	test_validate_reservation_time	Horarios válidos (varios)
-tests/test_validators.py	104	test_validate_reservation_time_rejects_invalid_times	Horarios inválidos (varios)
-tests/test_reservation_service.py	139	test_create_with_invalid_field_raises_e
