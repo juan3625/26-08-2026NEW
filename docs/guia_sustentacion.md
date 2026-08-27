@@ -295,3 +295,21 @@ tests/test_pricing.py	16	test_calculate_subtotal_combinations	3 combinaciones pr
 tests/test_pricing.py	35	test_calculate_discount_tiers	Los 5 tramos de descuento
 tests/test_pricing.py	54	test_calculate_shipping_cost_by_zone	Costo por zona (local/regional/nacional)
 tests/test_pricing.py	73	test_calculate_shipping_free_boundary	Frontera de envío gratis (699999 / 700000)
+
+
+Qué son
+
+pytest.mark.parametrize es un decorador que le dice a Pytest: "corre esta misma función de prueba varias veces, cada vez con datos de entrada distintos". En vez de escribir 5 funciones casi idénticas que solo cambian el número que le pasas, escribes una función y una lista de valores — Pytest genera automáticamente un caso de prueba por cada valor de la lista.
+
+python
+@pytest.mark.parametrize("quantity", [1, 20])
+def test_validate_quantity_accepts_boundaries(quantity):
+    assert validate_quantity(quantity) == quantity
+
+Esto cuenta como 2 casos de prueba para Pytest (quantity=1 y quantity=20), aunque solo escribiste una función.
+
+Para qué sirven
+Evitan duplicar código. Sin parametrizar, tendrías que copiar y pegar la misma estructura Arrange-Act-Assert una vez por cada valor que quieras probar.
+Hacen visibles todos los escenarios de un vistazo — en vez de adivinar qué valores se probaron leyendo el cuerpo de 5 funciones distintas, los ves todos juntos en la lista del decorador.
+Si algo falla, Pytest te dice exactamente cuál escenario (por ejemplo test_calculate_discount_tiers[second-tier-boundary]), no solo "la función falló" — eso ahorra tiempo depurando.
+Son ideales para probar justo los casos de frontera de una regla (varios límites con la misma lógica de comprobación).
