@@ -286,16 +286,17 @@ Esto demuestra en vivo exactamente lo que documentaste en
 
 PARAMETRIZACIONES
 
-1) Quality Orders (el que armamos anoche) — 7 funciones parametrizadas
-Archivo	Línea	Función	Qué prueba
-tests/test_validators.py	97	test_validate_quantity_accepts_boundaries	Cantidad 1 y 20 (frontera positiva)
-tests/test_validators.py	104	test_validate_quantity_outside_boundaries_raises	Cantidad 0 y 21 (frontera negativa)
-tests/test_validators.py	115	test_validate_shipping_zone_normalizes_lowercase	Zonas LOCAL/Regional/NACIONAL
-tests/test_pricing.py	16	test_calculate_subtotal_combinations	3 combinaciones precio×cantidad
-tests/test_pricing.py	35	test_calculate_discount_tiers	Los 5 tramos de descuento
-tests/test_pricing.py	54	test_calculate_shipping_cost_by_zone	Costo por zona (local/regional/nacional)
-tests/test_pricing.py	73	test_calculate_shipping_free_boundary	Frontera de envío gratis (699999 / 700000)
+## Parametrizaciones — Quality Orders
 
+| Archivo | Línea | Función | Qué prueba |
+|---|---|---|---|
+| `tests/test_validators.py` | 97 | `test_validate_quantity_accepts_boundaries` | Cantidad 1 y 20 (frontera positiva) |
+| `tests/test_validators.py` | 104 | `test_validate_quantity_outside_boundaries_raises` | Cantidad 0 y 21 (frontera negativa) |
+| `tests/test_validators.py` | 115 | `test_validate_shipping_zone_normalizes_lowercase` | Zonas LOCAL/Regional/NACIONAL |
+| `tests/test_pricing.py` | 16 | `test_calculate_subtotal_combinations` | 3 combinaciones precio×cantidad |
+| `tests/test_pricing.py` | 35 | `test_calculate_discount_tiers` | Los 5 tramos de descuento |
+| `tests/test_pricing.py` | 54 | `test_calculate_shipping_cost_by_zone` | Costo por zona |
+| `tests/test_pricing.py` | 73 | `test_calculate_shipping_free_boundary` | Frontera de envío gratis (699999 / 700000) |
 
 Qué son
 
